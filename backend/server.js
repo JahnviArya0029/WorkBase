@@ -25,10 +25,15 @@ import emailRoutes from "./routes/email.routes.js";
 
 const app = express();
 
+const allowedOrigins =
+    process.env.NODE_ENV === "production"
+        ? ["https://workbase-ivory.vercel.app"]
+        : ["http://localhost:5173", process.env.CLIENT_URL].filter(Boolean);
+
 //middleware
 app.use(
     cors({
-        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        origin: allowedOrigins,
         credentials: true,
     })
 );
