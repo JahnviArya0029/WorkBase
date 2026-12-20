@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   WorkBase — design tokens (Tailwind v4 @theme)
+   A muted "fintech sage" palette inspired by the reference UI:
+   soft gray canvas, white cards, forest-green brand accent.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Warm Minimal — beige + olive */
+  --color-brand-50: #f1f2ed;
+  --color-brand-100: #e5e8dd;
+  --color-brand-200: #d4dac7;
+  --color-brand-300: #b8c1aa;
+  --color-brand-400: #929d82;
+  --color-brand-500: #69765a;
+  --color-brand-600: #69765a;
+  --color-brand-700: #505946;
+  --color-brand-800: #3d4436;
+  --color-brand-900: #292d25;
+
+  /* Semantic surfaces */
+  --color-canvas: #f4f0e7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f1e9;
+  --color-ink: #292d25;
+  --color-ink-soft: #77786f;
+  --color-line: #e7e2d7;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Radii & shadows — soft, rounded SaaS feel */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --shadow-card: 0 1px 2px rgba(41, 45, 37, 0.04), 0 10px 28px -18px rgba(41, 45, 37, 0.16);
+  --shadow-soft: 0 1px 3px rgba(41, 45, 37, 0.06), 0 1px 2px rgba(41, 45, 37, 0.04);
+  --shadow-pop: 0 18px 48px -16px rgba(41, 45, 37, 0.28);
+}
+
+/* Base resets ─────────────────────────────────────────────── */
+* {
+  border-color: var(--color-line);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings use the display font for a more premium, branded feel */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Custom slim scrollbars to match the polished aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7c7bb;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aaae9f;
+  background-clip: content-box;
+}
+
+/* Reusable utility layer */
+@layer utilities {
+  .card {
+    background: var(--color-surface);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+  }
+  /* Sky-blue brand gradient used for primary surfaces (buttons, CTAs, hero). */
+  .brand-gradient {
+    background: var(--color-brand-900);
+  }
+  .brand-gradient-hover:hover {
+    background: var(--color-brand-700);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up {
+    animation: fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
