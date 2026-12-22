@@ -3,7 +3,6 @@ import { Email } from "../models/Email.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/ApiError.js";
 
-const TEST_RECIPIENT = "***REMOVED***";
 const MAX_SUBJECT_LENGTH = 200;
 const MAX_BODY_LENGTH = 50000;
 
@@ -40,7 +39,8 @@ const logProviderError = (error) => {
 export const sendEmail = asyncHandler(async (req, res) => {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
-  if (!apiKey || !from) {
+  const recipient = process.env.RESEND_TEST_RECIPIENT?.trim();
+  if (!apiKey || !from || !recipient) {
     throw new ApiError(
       503,
       "Email could not be sent. Please try again."
@@ -66,7 +66,7 @@ export const sendEmail = asyncHandler(async (req, res) => {
 
   const email = await Email.create({
     owner: req.user._id,
-    recipient: TEST_RECIPIENT,
+    recipient,
     subject: subject.trim(),
     body,
     status: "pending",
@@ -77,7 +77,7 @@ export const sendEmail = asyncHandler(async (req, res) => {
   try {
     result = await resend.emails.send({
       from,
-      to: [TEST_RECIPIENT],
+      to: [recipient],
       subject: email.subject,
       text: body,
     });

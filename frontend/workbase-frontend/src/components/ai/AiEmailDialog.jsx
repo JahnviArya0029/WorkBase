@@ -163,7 +163,7 @@ export function AiEmailDialog({ open, onClose, lead }) {
             />
           </Field>
           <p className="rounded-xl bg-surface-muted px-3 py-2 text-xs text-ink-soft">
-            Test recipient: <span className="font-medium text-ink">***REMOVED***</span>
+            Test recipient is configured on the server.
           </p>
           <div className="flex flex-wrap justify-end gap-2">
             <Button variant="outline" onClick={copy}>
