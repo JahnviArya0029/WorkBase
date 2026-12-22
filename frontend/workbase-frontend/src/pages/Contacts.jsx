@@ -248,25 +248,25 @@ export default function Contacts() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile
           icon={Users}
-          tint="bg-brand-50 text-brand-600"
+          tint="bg-brand-50 text-brand-700"
           label="Total contacts"
           value={kpis.total}
         />
         <StatTile
           icon={Star}
-          tint="bg-amber-50 text-amber-500"
+          tint="bg-amber-50 text-amber-700"
           label="Favorites"
           value={kpis.favorites}
         />
         <StatTile
           icon={Building2}
-          tint="bg-[#F1F2ED] text-[#505946]"
+          tint="bg-brand-100 text-brand-700"
           label="Companies"
           value={kpis.companies}
         />
         <StatTile
           icon={Tag}
-          tint="bg-[#D8D5C5] text-[#505946]"
+          tint="bg-brand-200 text-brand-700"
           label="Tagged"
           value={kpis.tagged}
         />
@@ -281,7 +281,7 @@ export default function Contacts() {
             value={filters.search}
             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
             placeholder="Search by name, email, or company…"
-            className="h-10 w-full rounded-xl border border-line bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink-soft/60 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition"
+            className="h-10 w-full rounded-xl border border-line bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink-soft focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition"
           />
         </div>
 
@@ -464,7 +464,7 @@ function TagChip({ label, count, active, onClick }) {
       className={cn(
         "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
         active
-          ? "border-transparent bg-brand-600 text-white shadow-sm"
+          ? "border-transparent bg-brand-500 text-[#35152D] shadow-sm hover:bg-brand-900 hover:text-white"
           : "border-line bg-surface text-ink-soft hover:text-ink hover:bg-surface-muted"
       )}
     >
@@ -472,7 +472,7 @@ function TagChip({ label, count, active, onClick }) {
       <span
         className={cn(
           "rounded-full px-1.5 text-xs font-semibold",
-          active ? "bg-white/20 text-white" : "bg-surface-muted text-ink-soft"
+          active ? "bg-[#35152D]/10 text-[#35152D]" : "bg-surface-muted text-ink-soft"
         )}
       >
         {count}
@@ -535,12 +535,12 @@ function ContactCard({
         onClick={(e) => onToggleFavorite(e, contact)}
         disabled={favLoading}
         aria-label={contact.favorite ? "Unmark favorite" : "Mark as favorite"}
-        className="absolute right-4 top-4 rounded-lg p-1 text-ink-soft/40 transition hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
+        className="absolute right-4 top-4 rounded-lg p-1 text-ink-soft transition hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
       >
         <Star
           className={cn(
             "h-4 w-4 transition",
-            contact.favorite ? "fill-amber-400 text-amber-400" : ""
+            contact.favorite ? "fill-amber-700 text-amber-700" : ""
           )}
         />
       </button>
@@ -552,7 +552,7 @@ function ContactCard({
       >
         <Dropdown
           trigger={
-            <button className="rounded-lg p-1.5 text-ink-soft/50 transition hover:bg-surface-muted hover:text-ink-soft">
+            <button className="rounded-lg p-1.5 text-ink-soft transition hover:bg-surface-muted hover:text-ink">
               <MoreHorizontal className="h-4 w-4" />
             </button>
           }
@@ -672,7 +672,7 @@ function ContactTableRow({
             </Badge>
           )}
           {!(contact.tags?.length) && (
-            <span className="text-xs text-ink-soft/50">—</span>
+            <span className="text-xs text-ink-soft">—</span>
           )}
         </div>
       </td>
@@ -705,12 +705,12 @@ function ContactTableRow({
             onClick={(e) => onToggleFavorite(e, contact)}
             disabled={favLoading}
             aria-label={contact.favorite ? "Unmark favorite" : "Mark as favorite"}
-            className="rounded-lg p-1.5 text-ink-soft/40 transition hover:text-amber-400"
+            className="rounded-lg p-1.5 text-ink-soft transition hover:text-amber-700"
           >
             <Star
               className={cn(
                 "h-4 w-4 transition",
-                contact.favorite ? "fill-amber-400 text-amber-400" : ""
+                contact.favorite ? "fill-amber-700 text-amber-700" : ""
               )}
             />
           </button>
@@ -750,7 +750,7 @@ function ContactDrawer({ open, contact, onClose, onEdit, onDelete }) {
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-semibold text-ink">{contact.name}</h2>
               {contact.favorite && (
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400 shrink-0" />
+                <Star className="h-4 w-4 fill-amber-700 text-amber-700 shrink-0" />
               )}
             </div>
             {(contact.title || contact.company) && (
@@ -1011,7 +1011,7 @@ function ContactFormDialog({ open, contact, onClose, onSaved }) {
               Starred contacts appear highlighted in your grid.
             </p>
           </div>
-          <Star className="ml-auto h-4 w-4 text-amber-400" />
+          <Star className="ml-auto h-4 w-4 text-amber-700" />
         </label>
 
         {/* Form actions */}

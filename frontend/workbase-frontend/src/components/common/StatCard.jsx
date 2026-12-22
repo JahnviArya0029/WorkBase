@@ -12,14 +12,14 @@ export function StatCard({ label, value, icon: Icon, trend, accent = false }) {
     <Card
       className={cn(
         "p-5 transition hover:shadow-[var(--shadow-pop)]",
-        accent && "bg-[#292D25] text-white"
+        accent && "bg-[#693B55] text-white"
       )}
     >
       <div className="flex items-center justify-between">
         <div
           className={cn(
             "flex h-11 w-11 items-center justify-center rounded-2xl",
-            accent ? "bg-white/15 text-white" : "bg-brand-50 text-brand-600"
+            accent ? "bg-white/15 text-white" : "bg-brand-50 text-brand-700"
           )}
         >
           {Icon && <Icon className="h-5 w-5" />}
@@ -32,7 +32,7 @@ export function StatCard({ label, value, icon: Icon, trend, accent = false }) {
                 ? "bg-white/15 text-white"
                 : positive
                 ? "bg-brand-50 text-brand-700"
-                : "bg-rose-50 text-rose-600"
+                : "bg-rose-50 text-rose-700"
             )}
           >
             {positive ? (

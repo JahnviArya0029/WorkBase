@@ -41,7 +41,7 @@ export function DropdownItem({ className, danger, children, ...props }) {
     <button
       className={cn(
         "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-ink transition hover:bg-surface-muted",
-        danger && "text-rose-600 hover:bg-rose-50",
+        danger && "text-rose-700 hover:bg-rose-50",
         className
       )}
       {...props}

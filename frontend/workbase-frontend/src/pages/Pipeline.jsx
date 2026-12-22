@@ -125,13 +125,13 @@ export default function Pipeline() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile
           icon={DollarSign}
-          tint="bg-brand-50 text-brand-600"
+          tint="bg-brand-50 text-brand-700"
           label="Total pipeline"
           value={currency(totalValue, { compact: true })}
         />
         <StatTile
           icon={Layers}
-          tint="bg-[#F1F2ED] text-[#505946]"
+          tint="bg-brand-100 text-brand-700"
           label="Open deals"
           value={openDeals.length}
         />
@@ -143,7 +143,7 @@ export default function Pipeline() {
         />
         <StatTile
           icon={TrendingUp}
-          tint="bg-[#D8D5C5] text-[#505946]"
+          tint="bg-brand-200 text-brand-700"
           label="Win rate"
           value={`${winRate}%`}
         />
@@ -297,7 +297,7 @@ function LeadCard({ lead, dragHandle, overlay }) {
           <button
             {...dragHandle.attributes}
             {...dragHandle.listeners}
-            className="cursor-grab text-ink-soft/50 transition hover:text-ink-soft active:cursor-grabbing"
+            className="cursor-grab text-ink-soft transition hover:text-ink active:cursor-grabbing"
             aria-label="Drag"
           >
             <GripVertical className="h-4 w-4" />

@@ -248,10 +248,10 @@ export default function Leads() {
 
       {/* KPI strip */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatTile icon={Users} tint="bg-brand-50 text-brand-600" label="Total leads" value={kpis.count} />
+        <StatTile icon={Users} tint="bg-brand-50 text-brand-700" label="Total leads" value={kpis.count} />
         <StatTile
           icon={TrendingUp}
-          tint="bg-[#F1F2ED] text-[#505946]"
+          tint="bg-brand-100 text-brand-700"
           label="Open pipeline"
           value={currency(kpis.openValue, { compact: true })}
         />
@@ -263,7 +263,7 @@ export default function Leads() {
         />
         <StatTile
           icon={Coins}
-          tint="bg-[#D8D5C5] text-[#505946]"
+          tint="bg-brand-200 text-brand-700"
           label="Avg deal size"
           value={currency(kpis.avg, { compact: true })}
         />
@@ -446,7 +446,7 @@ export default function Leads() {
                       <td className="px-6 py-3.5 text-ink-soft">{relative(l.updatedAt)}</td>
                       <td className="px-6 py-3.5" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-end gap-1">
-                          <ChevronRight className="h-4 w-4 text-ink-soft/0 transition group-hover:text-ink-soft/60" />
+                          <ChevronRight className="h-4 w-4 text-ink-soft/0 transition group-hover:text-ink-soft" />
                           <Dropdown
                             trigger={
                               <button className="rounded-lg p-1.5 text-ink-soft transition hover:bg-surface-muted">
@@ -642,7 +642,7 @@ function StageChip({ label, count, dot, active, onClick }) {
       className={cn(
         "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
         active
-          ? "border-transparent bg-brand-600 text-white shadow-sm"
+          ? "border-transparent bg-brand-500 text-[#35152D] shadow-sm hover:bg-brand-900 hover:text-white"
           : "border-line bg-surface text-ink-soft hover:text-ink hover:bg-surface-muted"
       )}
     >
@@ -651,7 +651,7 @@ function StageChip({ label, count, dot, active, onClick }) {
       <span
         className={cn(
           "rounded-full px-1.5 text-xs font-semibold",
-          active ? "bg-white/20 text-white" : "bg-surface-muted text-ink-soft"
+          active ? "bg-[#35152D]/10 text-[#35152D]" : "bg-surface-muted text-ink-soft"
         )}
       >
         {count}

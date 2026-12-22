@@ -21,7 +21,7 @@ export function Tabs({ tabs, value, onChange, className }) {
             className={cn(
               "rounded-full px-4 py-1.5 text-sm font-medium transition-all",
               active
-                ? "bg-brand-600 text-white shadow-sm"
+                ? "bg-brand-500 text-[#35152D] shadow-sm hover:bg-brand-900 hover:text-white"
                 : "text-ink-soft hover:text-ink"
             )}
           >

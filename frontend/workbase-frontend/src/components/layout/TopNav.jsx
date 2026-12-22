@@ -29,7 +29,7 @@ export function TopNav({ onMenuClick }) {
     <header className="flex items-center gap-3">
       {/* Brand */}
       <div className="flex items-center gap-2.5 pr-2">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#292D25] text-[#F4F0E7]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#693B55] text-[#FFF6F0]">
           <Sparkles className="h-5 w-5" />
         </div>
         <span className="hidden font-display text-lg font-bold text-ink sm:block">

@@ -23,14 +23,14 @@ export const TASK_PRIORITIES = ["Low", "Medium", "High"];
 export const STAGE_STYLES = {
   New: { dot: "bg-brand-400", badge: "bg-brand-50 text-brand-700", bar: "bg-brand-400" },
   Qualified: {
-    dot: "bg-[#929D82]",
-    badge: "bg-[#F1F2ED] text-[#505946]",
-    bar: "bg-[#929D82]",
+    dot: "bg-brand-400",
+    badge: "bg-brand-100 text-brand-700",
+    bar: "bg-brand-400",
   },
   Proposal: {
-    dot: "bg-amber-500",
+    dot: "bg-amber-700",
     badge: "bg-amber-50 text-amber-700",
-    bar: "bg-amber-500",
+    bar: "bg-amber-700",
   },
   Won: {
     dot: "bg-brand-500",
@@ -41,13 +41,13 @@ export const STAGE_STYLES = {
 };
 
 export const PRIORITY_STYLES = {
-  Low: "bg-[#F1F2ED] text-[#77786F]",
+  Low: "bg-brand-50 text-ink-soft",
   Medium: "bg-amber-50 text-amber-700",
   High: "bg-rose-50 text-rose-700",
 };
 
 export const TASK_STATUS_STYLES = {
-  Pending: "bg-[#F1F2ED] text-[#77786F]",
-  "In Progress": "bg-[#D8D5C5] text-[#505946]",
+  Pending: "bg-brand-50 text-ink-soft",
+  "In Progress": "bg-brand-100 text-brand-700",
   Completed: "bg-brand-50 text-brand-700",
 };

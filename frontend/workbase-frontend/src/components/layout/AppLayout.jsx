@@ -5,7 +5,7 @@ import { TopNav } from "./TopNav";
 import { Sidebar } from "./Sidebar";
 
 /**
- * Authenticated app shell matching the reference fintech dashboard:
+ * Authenticated app shell for the Sunset Energy CRM:
  *  - a floating icon-only rail on the left (desktop)
  *  - a labelled slide-in drawer on mobile
  *  - a floating top nav (brand + centered link pill + actions)

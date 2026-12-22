@@ -40,9 +40,9 @@ export function LeadDrawer({ open, onClose, lead, onEdit, onDelete }) {
 
   const riskTone =
     summary?.riskScore >= 66
-      ? "text-rose-600"
+      ? "text-rose-700"
       : summary?.riskScore >= 33
-      ? "text-amber-600"
+      ? "text-amber-700"
       : "text-brand-700";
 
   return (
@@ -119,7 +119,7 @@ export function LeadDrawer({ open, onClose, lead, onEdit, onDelete }) {
                 </div>
               </div>
               <div className="flex items-start gap-2 rounded-xl bg-surface p-3">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />
                 <p className="text-sm text-ink">
                   <span className="font-medium">Next best action: </span>
                   {summary.nextBestAction}

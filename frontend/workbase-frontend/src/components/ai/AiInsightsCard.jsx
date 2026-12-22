@@ -64,7 +64,7 @@ export function AiInsightsCard() {
     <Card className="flex h-full flex-col p-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
@@ -145,7 +145,7 @@ function Section({ icon: Icon, title, items = [] }) {
   return (
     <div>
       <div className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-ink">
-        <Icon className="h-4 w-4 text-brand-600" /> {title}
+        <Icon className="h-4 w-4 text-brand-700" /> {title}
       </div>
       {items.length === 0 ? (
         <p className="text-sm text-ink-soft">Nothing was returned for this section.</p>

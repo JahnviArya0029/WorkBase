@@ -53,9 +53,9 @@ import { cn } from "../lib/utils";
 
 // ─── Priority accent bar colours ──────────────────────────────────────────────
 const PRIORITY_BAR = {
-  High: "bg-rose-400",
-  Medium: "bg-amber-400",
-  Low: "bg-[#D8D5C5]",
+  High: "bg-rose-600",
+  Medium: "bg-amber-700",
+  Low: "bg-brand-400",
 };
 
 // ─── Group definitions (in display order) ────────────────────────────────────
@@ -232,7 +232,7 @@ function TaskRow({ task, onToggle, onEdit, onDelete }) {
         aria-hidden
         className={cn(
           "absolute left-0 top-3 bottom-3 w-[3px] rounded-full",
-          PRIORITY_BAR[task.priority] ?? "bg-[#D8D5C5]"
+          PRIORITY_BAR[task.priority] ?? "bg-brand-400"
         )}
       />
 
@@ -243,10 +243,10 @@ function TaskRow({ task, onToggle, onEdit, onDelete }) {
         className={cn(
           "mt-0.5 shrink-0 rounded-full p-0.5 transition-colors",
           done
-            ? "text-brand-600 hover:text-brand-400"
+            ? "text-brand-700 hover:text-ink"
             : inProg
-            ? "text-brand-500 hover:text-brand-700"
-            : "text-ink-soft hover:text-brand-500"
+            ? "text-brand-700 hover:text-ink"
+            : "text-ink-soft hover:text-brand-700"
         )}
       >
         {done ? (

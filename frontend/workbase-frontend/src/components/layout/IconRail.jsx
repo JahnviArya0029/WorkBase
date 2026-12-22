@@ -13,7 +13,7 @@ import { cn } from "../../lib/utils";
 import { useAuth } from "../../context/AuthContext";
 
 /* Primary nav as an icon-only rail (reference style): a floating rounded
-   column, active item rendered as a solid green circle, with settings /
+   column, active item rendered with a coral accent, with settings /
    logout pinned to the bottom. */
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutGrid, end: true },
@@ -34,8 +34,8 @@ function RailLink({ to, label, icon: Icon, end }) {
         cn(
           "group relative flex h-11 w-11 items-center justify-center rounded-xl transition",
           isActive
-            ? "bg-[#69765A] text-white shadow-sm"
-            : "text-[#D8D5C5] hover:bg-white/10 hover:text-white"
+            ? "bg-[#F26B4F] text-[#35152D] shadow-sm"
+            : "text-[#FFF6F0] hover:bg-white/10 hover:text-white"
         )
       }
     >
@@ -52,7 +52,7 @@ export function IconRail() {
   const { logout } = useAuth();
 
   return (
-    <aside className="my-4 flex h-[calc(100%-2rem)] flex-col items-center justify-center gap-2 rounded-2xl bg-[#292D25] px-2 py-4 shadow-[var(--shadow-soft)]">
+    <aside className="my-4 flex h-[calc(100%-2rem)] flex-col items-center justify-center gap-2 rounded-2xl bg-[#693B55] px-2 py-4 shadow-[var(--shadow-soft)]">
       {/* Primary nav */}
       <nav className="flex flex-col items-center gap-2">
         {NAV.map((item) => (
@@ -66,7 +66,7 @@ export function IconRail() {
       <button
         onClick={logout}
         title="Log out"
-        className="flex h-11 w-11 items-center justify-center rounded-2xl text-ink-soft transition hover:bg-rose-50 hover:text-rose-600"
+        className="flex h-11 w-11 items-center justify-center rounded-2xl text-ink-soft transition hover:bg-rose-50 hover:text-rose-700"
       >
         <LogOut className="h-5 w-5" />
       </button>

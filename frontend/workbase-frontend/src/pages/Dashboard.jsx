@@ -47,8 +47,8 @@ import { STAGE_STYLES, PRIORITY_STYLES } from "../lib/constants";
 import { useAuth } from "../context/AuthContext";
 import { cn } from "../lib/utils";
 
-/* Donut palette — sky-blue family used for the "Leads by Source" chart. */
-const SOURCE_COLORS = ["#69765A", "#929D82", "#292D25", "#D8D5C5", "#505946", "#B8C1AA"];
+/* Sunset Energy colors keep chart series distinct against the light card surface. */
+const SOURCE_COLORS = ["#F26B4F", "#D94F70", "#693B55", "#B63D5A", "#C84B35", "#8B4257"];
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -87,7 +87,7 @@ export default function Dashboard() {
           </div>
           <Link
             to="/leads"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#69765A] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#505946]"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#F26B4F] px-5 text-sm font-semibold text-[#35152D] shadow-sm transition hover:bg-[#693B55] hover:text-white"
           >
             <Plus className="h-4 w-4" /> Add New Lead
           </Link>
@@ -184,7 +184,7 @@ export default function Dashboard() {
             <div className="mt-4 flex items-center gap-2">
               <Link
                 to="/leads"
-                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#69765A] text-sm font-semibold text-white transition hover:bg-[#505946]"
+                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#F26B4F] text-sm font-semibold text-[#35152D] transition hover:bg-[#693B55] hover:text-white"
               >
                 <Plus className="h-4 w-4" /> Add Lead
               </Link>
@@ -343,7 +343,7 @@ function UpcomingTasks({ tasks }) {
                 <span
                   className={cn(
                     "mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg",
-                    overdue ? "bg-rose-50 text-rose-600" : "bg-brand-50 text-brand-600"
+                    overdue ? "bg-rose-50 text-rose-700" : "bg-brand-50 text-brand-700"
                   )}
                 >
                   {overdue ? (
@@ -354,7 +354,7 @@ function UpcomingTasks({ tasks }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-ink">{t.title}</p>
-                  <p className={cn("text-xs", overdue ? "text-rose-600" : "text-ink-soft")}>
+                  <p className={cn("text-xs", overdue ? "text-rose-700" : "text-ink-soft")}>
                     {t.dueDate ? shortDate(t.dueDate) : "No due date"}
                     {t.relatedLead?.name ? ` · ${t.relatedLead.name}` : ""}
                   </p>
@@ -428,8 +428,8 @@ function EngagementChart({ trend }) {
     const cx = x + width / 2;
     return (
       <g>
-        <circle cx={cx} cy={y} r={5} fill="#505946" stroke="#fff" strokeWidth={2} />
-        <rect x={cx - 26} y={y - 34} width={52} height={22} rx={11} fill="#505946" />
+        <circle cx={cx} cy={y} r={5} fill="#693B55" stroke="#fff" strokeWidth={2} />
+        <rect x={cx - 26} y={y - 34} width={52} height={22} rx={11} fill="#693B55" />
         <text x={cx} y={y - 19} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">
           +{growth}%
         </text>
@@ -440,25 +440,25 @@ function EngagementChart({ trend }) {
   return (
     <ResponsiveContainer width="100%" height={280}>
       <BarChart data={trend} barCategoryGap="28%" margin={{ top: 30 }}>
-        <CartesianGrid vertical={false} stroke="#E7E2D7" strokeDasharray="4 4" />
+        <CartesianGrid vertical={false} stroke="#F0D8CF" strokeDasharray="4 4" />
         <XAxis
           dataKey="month"
           axisLine={false}
           tickLine={false}
-          tick={{ fill: "#77786F", fontSize: 12 }}
+          tick={{ fill: "#745564", fontSize: 12 }}
           dy={6}
         />
         <YAxis
           axisLine={false}
           tickLine={false}
-          tick={{ fill: "#77786F", fontSize: 12 }}
+          tick={{ fill: "#745564", fontSize: 12 }}
           width={30}
           tickFormatter={(v) => (v >= 1000 ? `${v / 1000}k` : v)}
         />
-        <Tooltip cursor={{ fill: "#F4F1E9" }} content={<ChartTooltip unit=" leads" />} />
+        <Tooltip cursor={{ fill: "#FFF0E8" }} content={<ChartTooltip unit=" leads" />} />
         <Bar dataKey="leads" radius={[14, 14, 14, 14]} maxBarSize={42} label={renderPeak}>
           {trend.map((t, i) => (
-            <Cell key={i} fill={i === maxIndex ? "#505946" : "#D4DAC7"} />
+            <Cell key={i} fill={i === maxIndex ? "#693B55" : "#D94F70"} />
           ))}
         </Bar>
       </BarChart>
@@ -472,12 +472,12 @@ function BalanceChart({ trend }) {
       <AreaChart data={trend} margin={{ top: 14, right: 0, left: 0, bottom: 0 }}>
         <defs>
           <linearGradient id="balance" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#69765A" stopOpacity={0.3} />
-            <stop offset="100%" stopColor="#69765A" stopOpacity={0} />
+            <stop offset="0%" stopColor="#F26B4F" stopOpacity={0.3} />
+            <stop offset="100%" stopColor="#F26B4F" stopOpacity={0} />
           </linearGradient>
         </defs>
         <Tooltip content={<ChartTooltip prefix="$" />} />
-        <Area type="monotone" dataKey="won" stroke="#69765A" strokeWidth={2.5} fill="url(#balance)" />
+        <Area type="monotone" dataKey="won" stroke="#F26B4F" strokeWidth={2.5} fill="url(#balance)" />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -576,7 +576,7 @@ function TopContactsCard({ contacts }) {
               />
             ))}
             {overflow > 0 && (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#292D25] text-sm font-semibold text-white ring-2 ring-surface">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#693B55] text-sm font-semibold text-white ring-2 ring-surface">
                 +{overflow}
               </div>
             )}

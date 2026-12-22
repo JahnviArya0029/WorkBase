@@ -27,10 +27,10 @@ export function Sidebar({ onNavigate }) {
   const { logout } = useAuth();
 
   return (
-    <aside className="flex h-full w-64 flex-col border-r border-white/10 bg-[#292D25]">
+    <aside className="flex h-full w-64 flex-col border-r border-white/10 bg-[#693B55]">
       {/* Brand */}
       <div className="flex items-center gap-2.5 px-6 py-6">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#69765A] text-[#F4F0E7]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F26B4F] text-[#35152D]">
           <Sparkles className="h-5 w-5" />
         </div>
         <span className="font-display text-lg font-bold text-white">WorkBase</span>
@@ -48,8 +48,8 @@ export function Sidebar({ onNavigate }) {
               cn(
                 "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
                 isActive
-                  ? "bg-[#69765A] text-white"
-                  : "text-[#D8D5C5] hover:bg-white/10 hover:text-white"
+                  ? "bg-[#F26B4F] text-[#35152D]"
+                  : "text-[#FFF6F0] hover:bg-white/10 hover:text-white"
               )
             }
           >
@@ -68,8 +68,8 @@ export function Sidebar({ onNavigate }) {
             cn(
               "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
               isActive
-                ? "bg-[#69765A] text-white"
-                : "text-[#D8D5C5] hover:bg-white/10 hover:text-white"
+                ? "bg-[#F26B4F] text-[#35152D]"
+                : "text-[#FFF6F0] hover:bg-white/10 hover:text-white"
             )
           }
         >
@@ -78,7 +78,7 @@ export function Sidebar({ onNavigate }) {
         </NavLink>
         <button
           onClick={logout}
-          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#D8D5C5] transition hover:bg-white/10 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#FFF6F0] transition hover:bg-white/10 hover:text-white"
         >
           <LogOut className="h-[18px] w-[18px]" />
           Log out

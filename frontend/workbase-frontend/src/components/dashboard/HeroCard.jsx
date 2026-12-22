@@ -3,15 +3,15 @@ import { Card, SectionHeading } from "../ui";
 import { currency } from "../../lib/format";
 
 /**
- * The credit-card-style hero surfaces total Pipeline Value with an editorial
- * olive account-style frame.
+ * The credit-card-style hero surfaces total Pipeline Value with a Sunset
+ * Energy account-style frame.
  */
 export function HeroCard({ value = 0, label = "Pipeline value" }) {
   return (
     <Card className="p-6">
       <SectionHeading title="Pipeline Goal" subtitle="Total deal value" to="/pipeline" />
 
-      <div className="relative mt-5 overflow-hidden rounded-2xl bg-[#292D25] p-5 text-white shadow-[var(--shadow-soft)]">
+      <div className="relative mt-5 overflow-hidden rounded-2xl bg-[#693B55] p-5 text-white shadow-[var(--shadow-soft)]">
         <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full border border-white/10" />
 
         <div className="relative flex items-start justify-between">

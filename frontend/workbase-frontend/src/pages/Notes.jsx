@@ -58,7 +58,7 @@ function FilterChip({ label, count, active, onClick }) {
       className={cn(
         "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
         active
-          ? "border-transparent bg-brand-600 text-white shadow-sm"
+          ? "border-transparent bg-brand-500 text-[#35152D] shadow-sm hover:bg-brand-900 hover:text-white"
           : "border-line bg-surface text-ink-soft hover:bg-surface-muted hover:text-ink"
       )}
     >
@@ -66,7 +66,7 @@ function FilterChip({ label, count, active, onClick }) {
       <span
         className={cn(
           "rounded-full px-1.5 text-xs font-semibold",
-          active ? "bg-white/20 text-white" : "bg-surface-muted text-ink-soft"
+          active ? "bg-[#35152D]/10 text-[#35152D]" : "bg-surface-muted text-ink-soft"
         )}
       >
         {count}
@@ -95,7 +95,7 @@ function NoteCard({ note, onEdit, onDelete, onTogglePin }) {
 
       {/* Pinned icon badge */}
       {note.pinned && (
-        <span className="absolute right-4 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-50 text-brand-500">
+        <span className="absolute right-4 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-50 text-brand-700">
           <Pin className="h-3.5 w-3.5" aria-label="Pinned" />
         </span>
       )}
@@ -366,25 +366,25 @@ export default function Notes() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile
           icon={StickyNote}
-          tint="bg-brand-50 text-brand-600"
+          tint="bg-brand-50 text-brand-700"
           label="Total notes"
           value={kpis.total}
         />
         <StatTile
           icon={Pin}
-          tint="bg-amber-50 text-amber-600"
+          tint="bg-amber-50 text-amber-700"
           label="Pinned"
           value={kpis.pinned}
         />
         <StatTile
           icon={Link2}
-          tint="bg-[#F1F2ED] text-[#505946]"
+          tint="bg-brand-100 text-brand-700"
           label="Linked"
           value={kpis.linked}
         />
         <StatTile
           icon={FileText}
-          tint="bg-[#F4F1E9] text-[#77786F]"
+          tint="bg-brand-200 text-brand-700"
           label="Unlinked"
           value={kpis.unlinked}
         />
@@ -399,7 +399,7 @@ export default function Notes() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search notes…"
-            className="h-10 w-full rounded-xl border border-line bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink-soft/60 transition focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="h-10 w-full rounded-xl border border-line bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink-soft transition focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
 

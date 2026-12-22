@@ -116,7 +116,7 @@ function ProfileCard({ user, updateUser }) {
             {/* Email is read-only — changing it requires re-verification */}
             <Field label="Email address">
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft/50" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
                 <Input
                   value={user?.email || ""}
                   disabled
@@ -191,7 +191,7 @@ function SecurityCard() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="New password" error={errors.password?.message}>
               <div className="relative">
-                <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft/50" />
+                <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
                 <Input
                   type="password"
                   placeholder="Min. 6 characters"
@@ -251,7 +251,7 @@ function AiIntegrationCard() {
         <div className="flex items-center gap-3">
           {/* Sparkles gets a subtly different accent to signal AI distinctiveness */}
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-50">
-            <Sparkles className="h-4 w-4 text-brand-600" />
+            <Sparkles className="h-4 w-4 text-brand-700" />
           </div>
           <div>
             <CardTitle>AI Integration</CardTitle>
@@ -296,7 +296,7 @@ function AiIntegrationCard() {
             {!status.configured && (
               <div className="rounded-2xl border border-amber-200/60 bg-amber-50/60 px-4 py-3.5 text-sm text-amber-800">
                 <p className="font-medium mb-1">Connect your Gemini key</p>
-                <p className="text-amber-700/80 leading-relaxed">
+                <p className="text-amber-800 leading-relaxed">
                   Add{" "}
                   <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs text-amber-900">
                     GEMINI_API_KEY=your_key_here

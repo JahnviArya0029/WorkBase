@@ -5,11 +5,11 @@ import { initials } from "../../lib/utils";
    Color is derived deterministically from the name for a lively, varied look. */
 const palette = [
   "bg-brand-100 text-brand-700",
-  "bg-[#D8D5C5] text-[#292D25]",
-  "bg-[#E7E2D7] text-[#505946]",
-  "bg-[#EDE9DC] text-[#69765A]",
+  "bg-[#FFE9E0] text-[#693B55]",
+  "bg-[#FFC4B1] text-[#693B55]",
+  "bg-[#FCE5E9] text-[#8D304A]",
   "bg-rose-100 text-rose-700",
-  "bg-teal-100 text-teal-700",
+  "bg-brand-50 text-brand-700",
 ];
 
 function colorFor(name = "") {

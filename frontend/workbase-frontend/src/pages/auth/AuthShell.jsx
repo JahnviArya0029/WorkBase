@@ -5,12 +5,12 @@ export function AuthShell({ children }) {
   return (
     <div className="flex min-h-screen bg-canvas">
       {/* Brand / marketing panel */}
-      <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-[#292D25] p-12 text-white lg:flex">
+      <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-[#693B55] p-12 text-white lg:flex">
         <div className="absolute right-10 top-10 h-56 w-56 rounded-full border border-white/10" />
-        <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#69765A]/20" />
+        <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#FF9671]/20" />
 
         <div className="relative flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-[#F4F0E7]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-[#FFF6F0]">
             <Sparkles className="h-5 w-5" />
           </div>
           <span className="font-display text-lg font-bold">WorkBase</span>
@@ -41,7 +41,7 @@ export function AuthShell({ children }) {
           </div>
         </div>
 
-        <p className="relative text-xs text-white/50">
+        <p className="relative text-xs text-white/80">
           © {new Date().getFullYear()} WorkBase. All rights reserved.
         </p>
       </div>
