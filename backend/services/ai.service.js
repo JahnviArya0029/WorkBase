@@ -184,17 +184,35 @@ Sign off as ${sender?.name || "the WorkBase team"}.
 };
 
 
+const asInsightList = (value) =>
+    Array.isArray(value)
+        ? value
+              .filter((item) => typeof item === "string")
+              .map((item) => item.trim())
+              .filter(Boolean)
+        : [];
+
 // Sales pipeline ke insights generate karta hai
 export const generateSalesInsights = async (pipelineStats) => {
     const prompt = `
-You are a revenue operations advisor.
-Given this snapshot of a sales pipeline, identify what is working,
+You are a revenue operations advisor for the WorkBase CRM.
+Given this snapshot of the signed-in user's sales pipeline, identify what is working,
 what is at risk, and concrete actions to improve conversion.
+
+Use only the numbers in the snapshot. Do not invent leads, companies, or metrics.
+Definitions:
+- stages use the CRM names New, Qualified, Proposal, Won, and Lost
+- winRate is the percentage of closed deals that were Won: wonCount / (wonCount + lostCount)
+- values are deal amounts, not currency-formatted strings
+- staleOpenLeads counts open deals (not Won or Lost) with no update in 14 days
+- healthScore is an integer from 0 to 100 for overall pipeline health
 
 Pipeline snapshot (JSON):
 ${JSON.stringify(pipelineStats, null, 2)}
 
 Return JSON only.
+insights: 3 to 5 observations that cite figures from the snapshot.
+recommendations: 3 to 5 specific next actions a salesperson can take.
 `;
 
     const schema = {
@@ -220,5 +238,29 @@ Return JSON only.
         required: ["headline", "insights", "recommendations", "healthScore"],
     };
 
-    return generateJSON(prompt, schema);
+    const result = await generateJSON(prompt, schema);
+    const headline =
+        typeof result.headline === "string" ? result.headline.trim() : "";
+    const insights = asInsightList(result.insights);
+    const recommendations = asInsightList(result.recommendations);
+    const healthScore = Number(result.healthScore);
+
+    if (
+        !headline ||
+        insights.length === 0 ||
+        recommendations.length === 0 ||
+        !Number.isFinite(healthScore)
+    ) {
+        throw new ApiError(
+            502,
+            "Gemini returned an incomplete sales insights response. Please try again."
+        );
+    }
+
+    return {
+        headline,
+        insights,
+        recommendations,
+        healthScore: Math.max(0, Math.min(100, Math.round(healthScore))),
+    };
 };

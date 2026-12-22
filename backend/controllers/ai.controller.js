@@ -1,7 +1,7 @@
 
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/ApiError.js";
-import { Lead } from "../models/lead.js";
+import { Lead, LEAD_STATUSES } from "../models/lead.js";
 
 import {
     isAIConfigured,
@@ -82,41 +82,87 @@ export const generateEmailDraft = asyncHandler(async (req, res) => {
 });
 
 
-// Generate sales pipeline insights
-export const salesInsights = asyncHandler(async (req, res) => {
-    let stats = req.body.stats;
+const STALE_OPEN_LEAD_MS = 14 * 24 * 60 * 60 * 1000;
 
-    if (!stats) {
-        const leads = await Lead.find({
-            owner: req.user._id,
-        });
+const stageName = (status) => {
+    const raw = String(status || "").trim();
+    const match = LEAD_STATUSES.find(
+        (stage) => stage.toLowerCase() === raw.toLowerCase()
+    );
+    return match || raw || "Unknown";
+};
 
-        const byStage = {};
-        let totalValue = 0;
+// Aggregate the signed-in owner's leads. Stage names in Mongo are title case
+// ("Won", "Lost"); lookups must use that casing or win rate stays at 0.
+export const buildPipelineSnapshot = (leads) => {
+    const byStage = Object.fromEntries(
+        LEAD_STATUSES.map((stage) => [stage, { count: 0, value: 0 }])
+    );
+    const byPriority = {};
+    const bySource = {};
+    let totalValue = 0;
+    let openPipelineValue = 0;
+    let wonCount = 0;
+    let lostCount = 0;
+    let wonValue = 0;
+    let lostValue = 0;
+    let staleOpenLeads = 0;
+    const staleBefore = Date.now() - STALE_OPEN_LEAD_MS;
 
-        for (const lead of leads) {
-            byStage[lead.status] = byStage[lead.status] || {
-                count: 0,
-                value: 0,
-            };
+    for (const lead of leads) {
+        const stage = stageName(lead.status);
+        const value = Number(lead.value) || 0;
 
-            byStage[lead.status].count += 1;
-            byStage[lead.status].value += lead.value || 0;
-            totalValue += lead.value || 0;
+        if (!byStage[stage]) byStage[stage] = { count: 0, value: 0 };
+        byStage[stage].count += 1;
+        byStage[stage].value += value;
+        totalValue += value;
+
+        const priority = lead.priority || "Unknown";
+        byPriority[priority] = (byPriority[priority] || 0) + 1;
+        const source = lead.source || "Unknown";
+        bySource[source] = (bySource[source] || 0) + 1;
+
+        const stageKey = stage.toLowerCase();
+        if (stageKey === "won") {
+            wonCount += 1;
+            wonValue += value;
+        } else if (stageKey === "lost") {
+            lostCount += 1;
+            lostValue += value;
+        } else {
+            openPipelineValue += value;
+            const updatedAt = lead.updatedAt
+                ? new Date(lead.updatedAt).getTime()
+                : 0;
+            if (updatedAt && updatedAt < staleBefore) staleOpenLeads += 1;
         }
-
-        const won = byStage.won?.count || 0;
-        const lost = byStage.lost?.count || 0;
-        const closed = won + lost;
-
-        stats = {
-            totalLeads: leads.length,
-            totalPipelineValue: totalValue,
-            winRate: closed ? Math.round((won / closed) * 100) : 0,
-            stages: byStage,
-        };
     }
 
+    const closed = wonCount + lostCount;
+
+    return {
+        totalLeads: leads.length,
+        totalPipelineValue: totalValue,
+        openPipelineValue,
+        wonCount,
+        lostCount,
+        wonValue,
+        lostValue,
+        winRate: closed ? Math.round((wonCount / closed) * 100) : 0,
+        staleOpenLeads,
+        stages: byStage,
+        priorityCounts: byPriority,
+        sourceCounts: bySource,
+    };
+};
+
+// Generate sales pipeline insights from the owner's CRM records.
+export const salesInsights = asyncHandler(async (req, res) => {
+    const leads = await Lead.find({ owner: req.user._id }).select(
+        "status value priority source updatedAt"
+    );
+    const stats = buildPipelineSnapshot(leads);
     const result = await generateSalesInsights(stats);
 
     res.json({

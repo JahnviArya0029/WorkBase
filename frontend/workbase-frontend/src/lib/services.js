@@ -165,8 +165,10 @@ export const aiApi = {
         return response.data;
     },
 
-    salesInsights: (data = {}) =>
-        api.post("/ai/sales-insights", data),
+    salesInsights: async (data = {}) => {
+        const response = await api.post("/ai/sales-insights", data);
+        return response.data;
+    },
 };
 
 /* EMAIL */
